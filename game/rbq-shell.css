@@ -1,0 +1,124 @@
+/* ============================================================
+   rbq-shell.css — Rue Bix Queue site shell for the game page
+   Keep this file and rbq-shell.js when a new game build goes in.
+   Nothing in here is part of the game; it only wraps it.
+   ============================================================ */
+
+/* back-link in the game's own header */
+.home{margin-left:auto;color:var(--tea,#3ce0f0);text-decoration:none;font-size:13px;white-space:nowrap}
+.home:hover{text-decoration:underline}
+
+/* --- no accidental zoom on the game itself ------------------
+   Safari ignores user-scalable=no, so say it properly here.
+   manipulation = panning and pinch still work, double-tap-to-zoom
+   does not. The canvas gets none, so a drag on it never pans or
+   zooms the page. The text further down the page stays pinchable
+   for anyone who needs to make it bigger. */
+#bezel,#bezel *{touch-action:manipulation}
+#game{touch-action:none}
+
+/* --- cabinet mode: our own full screen ----------------------
+   iPhone Safari has no Fullscreen API for anything but <video>,
+   so the button fills the window with CSS instead. Everywhere
+   that does have the API we do both, so the layout is identical. */
+html.rbq-cab{overflow:hidden}
+body.rbq-cab{
+  position:fixed;inset:0;margin:0;width:100%;
+  height:100%;height:100dvh;
+  overflow:hidden;background:#000;
+  touch-action:none;overscroll-behavior:none;
+}
+body.rbq-cab>header,
+body.rbq-cab>main>section,
+body.rbq-cab>main>.note{display:none}
+body.rbq-cab>main{max-width:none;margin:0;padding:0;height:100%}
+
+body.rbq-cab #bezel{
+  height:100%;padding:0;border-radius:0;box-shadow:none;background:#000;
+  display:flex;flex-direction:column;gap:0;
+}
+/* object-fit does the letterboxing: the picture grows to fill the
+   window and keeps its 256:240 shape, with black where it doesn't. */
+body.rbq-cab #game{
+  flex:1 1 auto;min-height:0;
+  width:100%;height:100%;max-width:none;
+  aspect-ratio:auto;object-fit:contain;
+  margin:0;border-radius:0;
+}
+body.rbq-cab .pad{flex:0 0 auto;margin:0;padding:8px 12px 14px}
+
+/* The d-pad's three pieces are laid out in percentages in here, so it
+   can shrink on a small screen without coming apart. */
+body.rbq-cab #dpad{width:var(--dp);height:var(--dp)}
+body.rbq-cab #dpad .h{left:0;top:33.4%;width:100%;height:33.2%;border-radius:10px}
+body.rbq-cab #dpad .v{left:33.4%;top:0;width:33.2%;height:100%;border-radius:10px}
+body.rbq-cab #dpad b{left:40%;top:40%;width:20%;height:20%}
+
+@media (orientation:portrait){
+  body.rbq-cab #dpad{--dp:min(150px,38vw)}
+  body.rbq-cab .ab button{width:min(70px,18vw);height:min(70px,18vw)}
+}
+
+/* A phone on its side: one control group per corner, and the picture
+   gets a gutter either side so nothing ever sits on top of it. On a
+   wide screen the gutter costs nothing — the picture is limited by
+   height there anyway and the bars are already wider than this. */
+@media (orientation:landscape) and (pointer:coarse){
+  body.rbq-cab #bezel{padding-inline:min(150px,26vw)}
+
+  body.rbq-cab .pad{
+    position:fixed;inset:0;padding:0;
+    pointer-events:none;z-index:3;
+  }
+  body.rbq-cab .pad>*{pointer-events:auto}
+
+  body.rbq-cab #dpad{--dp:min(122px,34vh);position:fixed;left:10px;bottom:10px}
+
+  body.rbq-cab .ab{position:fixed;right:10px;bottom:10px}
+  body.rbq-cab .ab button{width:min(62px,17vh);height:min(62px,17vh);font-size:12px}
+  body.rbq-cab .ab button.b{margin-bottom:min(22px,6vh)}
+
+  body.rbq-cab .mid{
+    position:fixed;left:10px;top:8px;
+    flex-direction:row;gap:8px;
+  }
+  body.rbq-cab .mid button{width:62px;height:36px;font-size:7px}
+
+  /* stacked, so the two labels stay inside the gutter */
+  body.rbq-cab .bar{flex-direction:column;align-items:flex-end}
+  body.rbq-cab .bar button{font-size:7px;padding:0 9px;min-height:34px}
+}
+
+/* sound and exit stay reachable, out of the way of the picture */
+body.rbq-cab .bar{
+  position:fixed;top:0;right:0;margin:0;padding:8px 10px;gap:8px;
+  z-index:4;opacity:.62;transition:opacity .2s;
+}
+body.rbq-cab .bar:hover,body.rbq-cab .bar:focus-within{opacity:1}
+body.rbq-cab .bar button{
+  min-height:38px;padding:0 12px;font-size:8px;
+  background:#000000aa;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+
+/* one-time nudge: a phone held upright gets about half the picture */
+.rbq-tip{
+  position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);
+  display:none;z-index:6;pointer-events:none;
+  font:400 9px/1.6 'Press Start 2P',monospace;color:var(--ink,#f4eaff);
+  background:#1c1030e6;border:2px solid var(--line,#2e1a48);border-radius:12px;
+  padding:10px 14px;text-align:center;max-width:min(92vw,420px);
+  animation:rbqTip 4.5s both;
+}
+body.rbq-cab .rbq-tip{display:block}
+@media (orientation:landscape){body.rbq-cab .rbq-tip{display:none}}
+@keyframes rbqTip{
+  0%{opacity:0;transform:translate(-50%,8px)}
+  12%,70%{opacity:1;transform:translate(-50%,0)}
+  100%{opacity:0;transform:translate(-50%,0)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  body.rbq-cab .bar{transition:none}
+  .rbq-tip{animation:none}
+}
