@@ -114,7 +114,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;letter-spac
   color:var(--muted);text-decoration:none;transition:color .2s;
 }
 .nav__links a:hover{color:var(--paper)}
-@media(max-width:860px){.nav__links{display:none}}
+@media(max-width:980px){.nav__links{display:none}}
 
 /* ============================================================
    HERO
@@ -371,6 +371,40 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;letter-spac
 }
 .ep .tile__label b{width:46px;height:46px;font-size:15px}
 
+/* --- Arcade: the game ---------------------------------------- */
+.arcade{
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:clamp(22px,4vw,56px);align-items:center;
+  text-decoration:none;color:inherit;
+}
+.arcade__screen{
+  display:block;background:#000;border-radius:18px;
+  max-width:440px;                 /* a cabinet screen, not a poster */
+  padding:clamp(8px,1.4vw,16px);
+  box-shadow:0 0 0 2px var(--edge), 0 22px 54px rgba(0,0,0,.55);
+  transition:box-shadow .3s, transform .3s;
+}
+.arcade__screen img{
+  width:100%;height:auto;display:block;border-radius:6px;
+  image-rendering:pixelated;image-rendering:crisp-edges;
+}
+.arcade:hover .arcade__screen{transform:translateY(-4px);box-shadow:0 0 0 2px var(--c), 0 26px 60px rgba(0,0,0,.6)}
+.arcade__body h3{font-size:clamp(1.5rem,3.6vw,2.3rem);margin-bottom:14px}
+.arcade__body p{margin:0 0 16px;color:var(--muted);font-size:1rem}
+.arcade__meta{
+  display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:22px;
+}
+.arcade__cta{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--plastic);background:var(--paper);
+  padding:14px 24px;border-radius:999px;font-weight:500;
+}
+.arcade__cta i{font-style:normal;transition:transform .25s}
+.arcade:hover .arcade__cta i{transform:translateX(4px)}
+@media(max-width:820px){.arcade{grid-template-columns:1fr;gap:26px}}
+
 /* --- Services ------------------------------------------------ */
 .svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,18px)}
 @media(max-width:960px){.svcs{grid-template-columns:repeat(2,1fr)}}
@@ -488,6 +522,7 @@ a.svc:hover .svc__more i{transform:translateX(4px)}
     <nav class="nav__links" aria-label="Main">
       <a href="#watch">Watch</a>
       <a href="#bighead">Big Head</a>
+      <a href="#play">Play</a>
       <a href="#releases">Releases</a>
       <a href="#services">Services</a>
       <a href="apps/">Apps</a>
@@ -619,6 +654,31 @@ a.svc:hover .svc__more i{transform:translateX(4px)}
       </div>
 
     </div>
+  </div>
+</section>
+
+<!-- ==================== PLAY ==================== -->
+<section class="sec" id="play">
+  <div class="wrap">
+    <div class="sec__head rise">
+      <div>
+        <p class="eyebrow">Playable in your browser</p>
+        <h2>The First Operator</h2>
+      </div>
+      <p class="sec__note">An 8-bit side-scroller we're building. This is an early build — it'll keep getting better.</p>
+    </div>
+
+    <a class="arcade rise" href="game/" style="--c:var(--s-purple)">
+      <span class="arcade__screen">
+        <img src="assets/game-title.png" alt="Title screen of The First Operator, with Rue and Bix on a neon street" width="1024" height="960" loading="lazy">
+      </span>
+      <span class="arcade__body">
+        <h3>Play as Rue&nbsp;and&nbsp;Bix</h3>
+        <p>Three chapters — Main Street 1956, Babylon 575&nbsp;BC and Dead City 2489. Stomp Linemen, shoot in eight directions, and swap characters mid-run.</p>
+        <span class="arcade__meta">Keyboard, controller or touch · nothing to install</span>
+        <span class="arcade__cta">Press start <i>&rarr;</i></span>
+      </span>
+    </a>
   </div>
 </section>
 
