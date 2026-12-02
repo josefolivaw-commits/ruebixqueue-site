@@ -1,0 +1,30 @@
+# Wrangler config for the high-score API only.
+#
+# This deploys a SEPARATE Worker from the one that serves the site. The site
+# is built from this repo by Workers Builds with its settings in the Cloudflare
+# dashboard and no wrangler.toml of its own, and nothing here touches that.
+# This file sits in worker/ rather than the repo root so the site's build
+# cannot pick it up.
+#
+# A route claims one path on the zone, so ruebixqueue.com/api/scores is served
+# by this Worker and every other path still goes to the site.
+
+name = "ruebixqueue-scores"
+main = "scores-worker.js"
+compatibility_date = "2026-11-01"
+
+routes = [
+  { pattern = "ruebixqueue.com/api/scores", zone_name = "ruebixqueue.com" },
+  # The game enables the API on any *.ruebixqueue.com host, so if www serves
+  # the site too, uncomment this or scores silently stop saving there.
+  # { pattern = "www.ruebixqueue.com/api/scores", zone_name = "ruebixqueue.com" },
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ruebixqueue-scores"
+database_id = "PASTE_THE_ID_FROM_d1_create_HERE"
+
+# Optional. Any string; it salts the hashed addresses used for rate limiting.
+# Set it with:  npx wrangler secret put RATE_SALT
+# [vars]
