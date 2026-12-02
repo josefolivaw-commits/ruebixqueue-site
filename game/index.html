@@ -226,7 +226,7 @@ body.rbq-cab .rbq-tip{display:block}
 <li>Stomp Linemen like Mario 3, or shoot in 8 directions like Contra</li><li>Jump into overhead wires, ropes and vines to hang; move along them and shoot left, right or down. Jump again to hop off (with a direction to leap toward a ledge), or hold down and jump to drop</li><li>Hold down on a slope to slide and plow through enemies. Cracked ledges fall a moment after you land</li>
 <li>Rue fires a fast laser and jumps higher. Bix's crossbow bolts hit harder and pass through enemies</li>
 <li>Q blocks hide dimes, mend kits and the spread shot</li>
-<li>If one hero is beaten the other tags in. 50 dimes = an extra life. When you run out of lives you can continue from your last save point, up to 3 times a game</li>
+<li>If one hero is beaten the other tags in. 50 dimes = an extra life. When you run out of lives you can continue from your last save point, up to 3 times a game</li><li>Beat a high score to enter your initials. Scores show on the title screen; on ruebixqueue.com they go on a shared table with everyone else's</li>
 <li>Touch the phone booth, the carving stone or the dead terminal to save your place. Answer the ringing phone to jump in time</li><li>Story scenes link the chapters, so the game plays straight through. Press A to speed up the text, or Start to skip a scene</li><li>On the train, each car is sealed by a red laser barrier until you clear it</li><li>Pick a chapter on the title screen with up and down</li></ul></div>
 </section>
 <p class="note">Music: 8-bit arrangements of Rue Bix Queue's "Big Heads Day Out" (Chapter 1) and "New Things" (title, Babylon and boss fights). The art and levels are drawn in code.</p>
@@ -467,7 +467,7 @@ const mtof=n=>440*Math.pow(2,(n-69)/12);const SONGS={};
 function patStep(sg,i,t,spb){let e=sg.lead[i];if(e)sus('p25',mtof(e[0]),t,e[1]*spb*.95,.07,e[1]>=4);e=sg.harm[i];if(e)osc('p12',mtof(e[0]),t,e[1]*spb*.8,sg.hv);e=sg.bass[i];if(e)sus('triangle',mtof(e[0]+12),t,e[1]*spb*.92,.24);
  const d=sg.dr[i],p=i%16;if(d==='k'||d==='S'){osc('sine',160,t,.13,.4,42);noise(t,.012,.05,3000)}if(d==='s'||d==='S'){noise(t,.17,.12,1200);osc('triangle',190,t,.05,.12)}if(d==='g')noise(t,.06,.035,1800);if(d==='f'){noise(t,.1,.1,900);osc('triangle',140-p*6,t,.06,.1)}if(d==='h')noise(t,.03,.022,7000);if(d==='H')noise(t,.04,.042,6500);if(d==='t'){noise(t,.05,.07,3500);osc('triangle',420,t,.03,.1)}}
 function playSong(n,at=0){song=n?SONGS[n]:null;stepN=at;nextT=now()+.05}
-function musicTick(){if(!AC||!song)return;if(muted||(state!=='play'&&state!=='title'&&state!=='scene')){nextT=now()+.05;return}const spb=60/song.bpm/4;while(nextT<now()+.12){patStep(song,stepN%song.n,nextT,spb);stepN++;nextT+=spb}}
+function musicTick(){if(!AC||!song)return;if(muted||(state!=='play'&&state!=='title'&&state!=='scene'&&state!=='name')){nextT=now()+.05;return}const spb=60/song.bpm/4;while(nextT<now()+.12){patStep(song,stepN%song.n,nextT,spb);stepN++;nextT+=spb}}
 
 // ================= input =================
 const keys={},touch={},latch={};
@@ -606,8 +606,8 @@ function drawScene(){const s=scene,pn=s.p[s.i];R('#000',0,0,SW,SH);ctx.save();ct
 // ================= level state =================
 let LVI=0,LD,map,MW,MH,state='title',sel=0,selCh=0,frame=0,stateT=0,P=null,enemies,pb,eb,items,parts,pops,dimes,movers,crumbles,debris,score=0,dimeCount=0,lives=3,cam={x:0,y:0},lock=null,cp,boss,bossActive,bossDone,bossDie,shake=0,msg=null,phone,bumps,titleCam=0,arena;
 const LV=[
- {n:1,pal:0,pre:'open',after:'c1c2',name:'MAIN STREET',year:'1956',key:'L1',ts:1,far:farD,mid:midD,fy:70,my:50,fc:'#1c0b34',mc:'#0e0618',sky:skyM,cloud:cloudA,cy:44,cpText:'CONTACT SAVED',music:'bh',courts:[{name:"FIGHT AT RUBY'S",c0:42,c1:57,trig:46,side:1,fl:26,cp:[50,26],reward:[49,24],waves:[[['walk',42,26],['walk',57,26]],[['drone',47,21],['gun',56,26],['walk',43,26]],[['walk',42,26],['walk',57,26],['drone',53,21],['gun',44,26]]]}],boss:'foreman',bossName:'FOREMAN',next:'BABYLON',warp:'1956  >>>  BABYLON',ring:'THE PHONE RANG...'},
- {n:2,pal:1,after:'c2c3',name:'BABYLON',year:'575 BC',key:'L2',ts:2,far:farBA,mid:midBA,fy:90,my:132,fc:'#8a76c6',mc:'#5a4692',sky:skyA,cloud:cloudDay,cy:40,cpText:'MARK CARVED',music:'A',mid:[103,'gardens'],courts:[{name:'NORTH COURT',c0:113,c1:128,fl:26,ly:208,bars:[[113,18,25],[128,16,21]],cp:[126,22],waves:[[['walk',117,26],['walk',121,26]],[['sirrush',116,17],['spear',126,22],['walk',119,26]],[['walk',115,26],['walk',122,26],['spear',127,22],['sirrush',124,16]]]},{name:'TOP TERRACE',c0:154,c1:169,fl:14,ly:16,bars:[[154,8,13],[169,8,13]],cp:[167,14],waves:[[['walk',158,14],['walk',165,14]],[['sirrush',157,6],['spear',163,14],['sirrush',166,5]],[['walk',157,14],['spear',166,14],['walk',161,14],['sirrush',160,4]]]}],boss:'lamassu',bossName:'LAMASSU',next:'2489',warp:'575 BC  >>>  2489',ring:'THE PHONE RANG AGAIN...'},
+ {n:1,pal:0,pre:'open',after:'c1c2',name:'MAIN STREET',year:'1956',key:'L1',ts:1,far:farD,mid:midD,fy:70,my:50,fc:'#1c0b34',mc:'#0e0618',sky:skyM,cloud:cloudA,cy:44,cpText:'CONTACT SAVED',music:'bh',courts:[{name:"FIGHT AT RUBY'S",c0:43,c1:55,trig:45,side:1,seal:1,bars:[[43,11,25],[55,10,25]],fl:26,cp:[50,26],reward:[49,24],waves:[[['walk',44,26],['walk',54,26]],[['drone',47,21],['gun',54,26],['walk',44,26]],[['walk',44,26],['walk',54,26],['drone',53,21],['gun',45,26]]]}],boss:'foreman',bossName:'FOREMAN',next:'BABYLON',warp:'1956  >>>  BABYLON',ring:'THE PHONE RANG...'},
+ {n:2,pal:1,after:'c2c3',name:'BABYLON',year:'575 BC',key:'L2',ts:2,far:farBA,mid:midBA,fy:90,my:132,fc:'#8a76c6',mc:'#5a4692',sky:skyA,cloud:cloudDay,cy:40,cpText:'MARK CARVED',music:'A',mid:[103,'gardens'],courts:[{name:'NORTH COURT',c0:113,c1:128,fl:26,ly:208,cp:[126,22],waves:[[['walk',117,26],['walk',121,26]],[['sirrush',116,17],['spear',126,22],['walk',119,26]],[['walk',115,26],['walk',122,26],['spear',127,22],['sirrush',124,16]]]},{name:'TOP TERRACE',c0:154,c1:169,fl:14,ly:16,cp:[167,14],waves:[[['walk',158,14],['walk',165,14]],[['sirrush',157,6],['spear',163,14],['sirrush',166,5]],[['walk',157,14],['spear',166,14],['walk',161,14],['sirrush',160,4]]]}],boss:'lamassu',bossName:'LAMASSU',next:'2489',warp:'575 BC  >>>  2489',ring:'THE PHONE RANG AGAIN...'},
  {n:3,pal:2,after:'c3c4',endKind:'metro',name:'DEAD CITY',year:'2489',key:'L3',ts:3,far:farRD,mid:midRD,fy:60,my:100,fc:'#160c26',mc:'#0a0712',sky:sky3,cloud:cloudR,cy:20,rain:true,cpText:'SIGNAL FOUND',music:'B',boss:'warden',bossName:'WARDEN',next:'STONE AGE',warp:'2489  >>>  ??????',ring:'A CALL FROM THE FUTURE...'},
  {n:4,pal:2,pre:'board',after:'end4',endKind:'mara',train:true,name:'THE LINE',year:'2489',key:'L4',ts:4,far:TUN,mid:TUN2,fy:0,my:0,fc:'#030206',mc:'#030206',sky:BLACK,cpText:'',music:'C',boss:'foreman',bossName:'FOREMAN',next:'',warp:'',ring:'RIDE THE LINE TO THE SWITCHBOARD.'}];
 const tile=(x,y)=>(x<0||x>=MW)?'B':(y<0||y>=MH)?'.':map[y][x];
@@ -750,19 +750,20 @@ function step(){updMovers();updCrumbles();updPlayer();if(state!=='play'&&state!=
  if(phone&&!phone.metro&&!phone.mara&&frame%70===0)sfx.ring();if(cars)updCars();updCourts();const Lm=LV[LVI].mid;if(Lm&&!midDone&&state==='play'&&P.x>Lm[0]*T){midDone=true;playScene(Lm[1],()=>{state='play';playSong(LV[LVI].music)});return}
  const tx=clamp(P.x+P.w/2-124+P.face*20,0,MW*T-SW),ty=LV[LVI].train?TRAIN_Y:clamp(P.y+P.h/2-128,0,MH*T-SH-32);cam.x+=((lock?lock.x:tx)-cam.x)*.12;cam.y+=((lock?lock.y:ty)-cam.y)*.1;if(shake)shake--;if(msg&&--msg.d<=0)msg=null}
 function update(){frame++;
- if(state==='title'){titleCam+=.6;if(AC&&!song)playSong('D');if(hit.left||hit.right){sel^=1;sfx.tag()}if(hit.up||hit.down){selCh=(selCh+(hit.down?1:LV.length-1))%LV.length;sfx.tag()}if(!song&&frame%150===20)sfx.ring();if(hit.start||hit.a){initAudio();newGame()}}
+ if(state==='title'){titleCam+=.6;if(frame%3600===1800)fetchScores();if(AC&&!song)playSong('D');if(hit.left||hit.right){sel^=1;sfx.tag()}if(hit.up||hit.down){selCh=(selCh+(hit.down?1:LV.length-1))%LV.length;sfx.tag()}if(!song&&frame%150===20)sfx.ring();if(hit.start||hit.a){initAudio();newGame()}}
  else if(state==='intro'){stateT++;if(stateT===30||stateT===90)sfx.ring();if(stateT>190||(stateT>20&&(hit.start||hit.a))){state='play';playSong(LV[LVI].music)}}
  else if(state==='play'){if(hit.start){state='pause';return}step()}
  else if(state==='pause'){if(hit.start)state='play'}
- else if(state==='dying'){stateT++;for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.life--}if(stateT>110){lives--;if(lives<0){state='over';stateT=0}else respawn()}}
+ else if(state==='dying'){stateT++;for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.life--}if(stateT>110){lives--;if(lives<0){const go=()=>{state='over';stateT=0};if(qualifies(score))askName(go);else go()}else respawn()}}
  else if(state==='warp'){stateT++;for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.life--}if(stateT>150){state='clear';stateT=0;sfx.clear()}}
  else if(state==='fade'){stateT++;if(stateT>70){state='clear';stateT=0;sfx.clear()}}
  else if(state==='scene'){updScene()}
+ else if(state==='name'){updName()}
  else if(state==='clear'){stateT++;if(stateT>170||(stateT>40&&(hit.start||hit.a)))goNext()}
  else if(state==='over'){stateT++;const left=conts>0?9-Math.floor((stateT-40)/60):-1;if(conts>0&&stateT>40&&left>=0&&(stateT-40)%60===0)sfx.bump();
   if(conts>0&&left>=0){if(stateT>40&&(hit.start||hit.a)){conts--;lives=3;score=0;dimeCount=0;sfx.save();respawn();say('CONTINUE',90)}}
   else if(stateT>50&&(hit.start||hit.a)){state='title';stateT=0;playSong(null)}}}
-function goNext(){const L=LV[LVI],c=LVI;const nxt=()=>{if(c<LV.length-1)startChapter(c+1);else{state='title';stateT=0;playSong(null)}};if(L.after)playScene(L.after,nxt);else nxt()}
+function goNext(){const L=LV[LVI],c=LVI;const nxt=()=>{if(c<LV.length-1)startChapter(c+1);else{phoneDone=true;const go=()=>{phoneDone=false;state='title';stateT=0;playSong(null);fetchScores()};if(qualifies(score))askName(go);else go()}};if(L.after)playScene(L.after,nxt);else nxt()}
 
 // ================= drawing =================
 function layer(img,off,y){let x=-(Math.floor(off)%img.width);for(;x<SW;x+=img.width)ctx.drawImage(img,x,Math.round(y))}
@@ -876,10 +877,10 @@ function initCourts(){const A=LV[LVI].courts;courts=A?A.map(a=>Object.assign({},
 function courtBars(a,on){for(const[c,y0,y1]of a.bars)for(let y=y0;y<=y1;y++)setT(c,y,on?'L':'.')}
 function spawnCourt(i,p){const a=courts[i];let e;if(p.type==='sirrush'||p.type==='drone'){e=mkE(p.type,p.col*T,p.row*T);e.y0=p.row*T;if(a.side){burst(e.x+8,e.y,16,['#9ef4ff','#ffffff','#3ce0f0'],2.6);sfx.crack()}}else{e=mkE(p.type,p.col*T+1,p.row*T);if(!a.side)e.y-=90;e.vy=0}e.court=i;e.face=P.x>e.x?1:-1;burst(e.x+e.w/2,e.y+e.h/2,12,['#ffffff','#b48cff','#3ce0f0'],2);sfx.bump()}
 function updCourts(){if(!courts)return;for(let i=0;i<courts.length;i++){const a=courts[i];
- if(!a.active&&!a.cleared&&P.x>((a.trig||a.c0+1)*T+6)&&P.x<a.c1*T&&Math.abs(P.y+P.h-a.fl*T)<60){a.active=true;say(a.name,110);playSong('C');shake=8;a.wave=-1;a.pend=[]}
- if(a.active&&(P.x>(a.c1+6)*T||P.x<(a.c0-6)*T)){a.active=false;a.cleared=true;a.pend=[];playSong(LV[LVI].music)}
+ if(!a.active&&!a.cleared&&P.x>((a.trig||a.c0+1)*T+6)&&P.x<a.c1*T&&Math.abs(P.y+P.h-a.fl*T)<60){a.active=true;if(a.seal){courtBars(a,true);sfx.bump();shake=6}say(a.name,110);playSong('C');shake=8;a.wave=-1;a.pend=[]}
+ if(a.active&&!a.seal&&(P.x>(a.c1+6)*T||P.x<(a.c0-6)*T)){a.active=false;a.cleared=true;a.pend=[];playSong(LV[LVI].music)}
  if(!a.active)continue;for(const p of a.pend)p.t--;const due=a.pend.filter(p=>p.t<=0);a.pend=a.pend.filter(p=>p.t>0);for(const p of due)spawnCourt(i,p);
- if(a.pend.length===0&&!enemies.some(e=>!e.dead&&e.court===i)){a.wave++;if(a.wave>=a.waves.length){a.active=false;a.cleared=true;cp={x:a.cp[0]*T,y:a.cp[1]*T,on:true};say('CLEAR  GO >',110);sfx.save();playSong(LV[LVI].music);if(a.reward){items.push({type:'spread',x:a.reward[0]*T+3,y:a.reward[1]*T,w:10,h:10,rise:16,t:0});say('SOMETHING UNDER THE COUNTER',140);sfx.power()}}
+ if(a.pend.length===0&&!enemies.some(e=>!e.dead&&e.court===i)){a.wave++;if(a.wave>=a.waves.length){a.active=false;a.cleared=true;if(a.seal)courtBars(a,false);cp={x:a.cp[0]*T,y:a.cp[1]*T,on:true};say('CLEAR  GO >',110);sfx.save();playSong(LV[LVI].music);if(a.reward){items.push({type:'spread',x:a.reward[0]*T+3,y:a.reward[1]*T,w:10,h:10,rise:16,t:0});say('SOMETHING UNDER THE COUNTER',140);sfx.power()}}
   else a.waves[a.wave].forEach(([type,col,row],k)=>a.pend.push({t:30+k*28,type,col,row}))}}}
 function resetCourts(){if(!courts)return;for(const a of courts)if(a.active){a.active=false;a.pend=[];courtBars(a,false);for(const e of enemies)if(e.court===courts.indexOf(a))e.dead=true}}
 function deco2(){const G=26;
@@ -987,9 +988,10 @@ function draw(){ctx.textAlign='left';
   for(let i=0;i<2;i++){const h=HEROES[i],x=90+i*48,on=sel===i;const img=on?h.fr.run[(frame>>3)%6][i?'l':'r']:h.fr.stand[i?'l':'r'];ctx.drawImage(img,x-2,142);txt(h.name,x+14,196,on?'#ff4fa8':'#5a4a78',8,'center')}
   txt('<',sel===0?72:120,176,'#fff');txt('>',sel===0?124:172,176,'#fff');
   const Lc=LV[selCh];txt('CH'+Lc.n+' '+Lc.name+' '+Lc.year,128,210,'#3ce0f0',8,'center');txt('^',14,210,'#6a5a90');txt('v',236,210,'#6a5a90');
-  if((frame>>5)&1)txt('PRESS START',128,224,'#fff',8,'center');txt('A RUE BIX QUEUE GAME',128,4,'#6a5a90',8,'center');return}
+  if(frame%720>=400)drawTable(86);if((frame>>5)&1)txt('PRESS START',128,224,'#fff',8,'center');txt('A RUE BIX QUEUE GAME',128,4,'#6a5a90',8,'center');return}
  if(state==='intro'){const L=LV[LVI];R('#000',0,0,SW,SH);txt('CHAPTER '+L.n,128,72,'#ff4fa8',8,'center');txt(L.name,128,92,'#fff',16,'center');txt(L.year,128,114,'#3ce0f0',16,'center');phoneArt(108,146,(stateT%60<30&&(frame>>1)&1)?1:0);txt(L.ring.slice(0,Math.max(0,stateT-40)>>2),128,196,'#b48cff',8,'center');return}
  if(state==='scene'){drawScene();return}
+ if(state==='name'){drawName();return}
  if(state==='clear'){const L=LV[LVI];R('#000',0,0,SW,SH);ctx.drawImage(L.sky,0,0);R('#000000c8',16,60,224,110);txt('CHAPTER '+L.n+' CLEAR',128,76,'#ff4fa8',8,'center');txt(L.name,128,96,'#fff',8,'center');txt('SCORE  '+String(score).padStart(6,'0'),128,120,'#fff',8,'center');txt('DIMES  '+dimeCount,128,136,'#fff',8,'center');return}
  if(state==='over'){R('#000',0,0,SW,SH);const left=conts>0?9-Math.floor(Math.max(0,stateT-40)/60):-1;
   if(conts>0&&left>=0){txt('CONTINUE?',128,52,'#ff4fa8',16,'center');txt(String(left),128,80,'#3ce0f0',16,'center');txt('CONTINUES LEFT '+conts,128,112,'#b48cff',8,'center');txt('BACK TO YOUR LAST SAVE',128,126,'#6a5a90',8,'center');if((frame>>4)&1)txt('PRESS START',128,148,'#fff',8,'center');ctx.drawImage(HEROES[0].fr.stand.r,82,176);ctx.drawImage(HEROES[1].fr.stand.l,142,176);return}
@@ -998,6 +1000,37 @@ function draw(){ctx.textAlign='left';
  if(state==='pause'){R('#00000090',0,16,SW,SH-16);txt('PAUSE',128,110,'#fff',16,'center')}
  if(state==='fade'){ctx.globalAlpha=Math.min(1,stateT/60);R('#000',0,0,SW,SH);ctx.globalAlpha=1}
  if(state==='warp'){const a=Math.min(1,stateT/90);for(let i=0;i<14;i++){const y=(i*37+stateT*6)%SH;R('#ffffff',(i*53+stateT*9)%SW-40,y,40+i*3,2)}ctx.globalAlpha=a;R('#fff',0,0,SW,SH);ctx.globalAlpha=1;if(stateT>70)txt(LV[LVI].warp,128,112,'#320f56',8,'center')}}
+
+// ================= high scores (Dec 2) =================
+// Saved on the device (localStorage), and shared through /api/scores when the game runs on ruebixqueue.com
+// (a Cloudflare Worker, see worker/scores-worker.js). Set window.RBQ_SCORE_API before the game loads to point elsewhere,
+// or to null to turn sharing off.
+const SCORE_API=(typeof window.RBQ_SCORE_API!=='undefined')?window.RBQ_SCORE_API:(/(^|\.)ruebixqueue\.com$/i.test(location.hostname)?'/api/scores':null);
+const NCH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-* ';
+let hsLocal=[],hsWorld=null,nameE=null;
+function cleanList(a){return Array.isArray(a)?a.filter(r=>r&&typeof r.n==='string'&&Number.isFinite(+r.s)).map(r=>({n:String(r.n).toUpperCase().slice(0,3),s:Math.floor(+r.s),c:String(r.c||'')})).sort((a,b)=>b.s-a.s).slice(0,10):[]}
+try{hsLocal=cleanList(JSON.parse(localStorage.getItem('fo8_scores')||'[]'))}catch(e){hsLocal=[]}
+function saveLocal(){try{localStorage.setItem('fo8_scores',JSON.stringify(hsLocal))}catch(e){}}
+function fetchScores(){if(!SCORE_API||!window.fetch)return;const ac=window.AbortController?new AbortController():null;const tm=setTimeout(()=>ac&&ac.abort(),5000);
+ fetch(SCORE_API,{cache:'no-store',signal:ac?ac.signal:undefined}).then(r=>r.ok?r.json():null).then(j=>{if(j)hsWorld=cleanList(j.scores||j)}).catch(()=>{}).finally(()=>clearTimeout(tm))}
+function postScore(r){if(!SCORE_API||!window.fetch)return;fetch(SCORE_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)}).then(x=>x.ok?x.json():null).then(j=>{if(j)hsWorld=cleanList(j.scores||j)}).catch(()=>{})}
+fetchScores();
+function qualifies(s){if(s<=0)return false;const ok=l=>l.length<10||s>l[l.length-1].s;return ok(hsLocal)||(hsWorld!==null&&ok(hsWorld))}
+function askName(done){nameE={l:[0,0,0],i:0,done,score,ch:phoneDone?'END':'CH'+LV[LVI].n};try{const last=localStorage.getItem('fo8_last');if(last)nameE.l=last.split('').slice(0,3).map(c=>Math.max(0,NCH.indexOf(c)))}catch(e){}state='name';stateT=0;playSong('D')}
+let phoneDone=false;
+function submitName(){const n=nameE.l.map(i=>NCH[i]).join('').replace(/ +$/,'')||'???',r={n:n.padEnd(3,' ').slice(0,3),s:nameE.score,c:nameE.ch};
+ hsLocal=cleanList(hsLocal.concat([r]));saveLocal();try{localStorage.setItem('fo8_last',r.n)}catch(e){}postScore(r);if(hsWorld)hsWorld=cleanList(hsWorld.concat([r]));sfx.save();const d=nameE.done;nameE=null;d()}
+function updName(){stateT++;const e=nameE;if(stateT<20)return;
+ if(hit.up){e.l[e.i]=(e.l[e.i]+1)%NCH.length;sfx.tag()}if(hit.down){e.l[e.i]=(e.l[e.i]+NCH.length-1)%NCH.length;sfx.tag()}
+ if(hit.left&&e.i>0){e.i--;sfx.bump()}if(hit.right&&e.i<2){e.i++;sfx.bump()}if(hit.b&&e.i>0){e.i--;sfx.bump()}
+ if(hit.start||(hit.a&&e.i===2)){submitName();return}if(hit.a){e.i++;sfx.bump()}}
+function drawName(){const e=nameE;R('#000',0,0,SW,SH);txt('NEW HIGH SCORE!',128,40,'#ff4fa8',8,'center');txt(String(e.score).padStart(6,'0'),128,58,'#fff',16,'center');txt('ENTER YOUR INITIALS',128,92,'#3ce0f0',8,'center');
+ for(let k=0;k<3;k++){const x=92+k*28,on=k===e.i;R(on?'#2a1048':'#120818',x-2,110,24,28);txt(NCH[e.l[k]]===' '?'_':NCH[e.l[k]],x+10,116,on?'#ff4fa8':'#e8dcff',16,'center');if(on&&(frame>>3)&1){txt('^',x+10,100,'#b48cff',8,'center');txt('v',x+10,140,'#b48cff',8,'center')}}
+ txt('UP/DOWN: LETTER',128,162,'#6a5a90',8,'center');txt('A: NEXT   START: DONE',128,174,'#6a5a90',8,'center');ctx.drawImage(HEROES[0].fr.stand.r,70,186);ctx.drawImage(HEROES[1].fr.stand.l,156,186)}
+function drawTable(y){const world=hsWorld&&hsWorld.length?hsWorld:null,L=world||hsLocal;R('#000000e0',20,y,216,116);R('#ff4fa8',20,y,216,1);R('#ff4fa8',20,y+115,216,1);
+ txt('HIGH SCORES',128,y+6,'#ff4fa8',8,'center');txt(world?'WORLD':'THIS DEVICE',128,y+17,'#6a5a90',8,'center');
+ if(!L.length){txt('NO SCORES YET',128,y+60,'#b48cff',8,'center');txt('BE THE FIRST',128,y+74,'#3ce0f0',8,'center');return}
+ L.slice(0,8).forEach((r,i)=>{const yy=y+29+i*10.5,col=i===0?'#3ce0f0':i<3?'#e8dcff':'#b48cff';txt(String(i+1).padStart(2,' ')+'.',30,yy,col);txt(r.n,62,yy,col);txt(String(r.s).padStart(7,' '),96,yy,col);txt(r.c||'',178,yy,'#6a5a90')})}
 
 // ================= loop =================
 let acc=0,last=performance.now();
