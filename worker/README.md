@@ -20,7 +20,34 @@ The game enables this only on `*.ruebixqueue.com`. Anywhere else — including
 localhost — it sets the endpoint to `null` and stays local. To point it
 somewhere else while testing, set `window.RBQ_SCORE_API` before the game loads.
 
-## Deploying it
+## It is deployed
+
+Set up on 5 December 2026 through the Cloudflare dashboard, and verified from
+`ruebixqueue.com` itself:
+
+| | |
+|---|---|
+| Worker | `ruebixqueue-scores` |
+| Binding | `SCORES` → KV namespace `90cba9e0f965489686067263006252c3` |
+| Route | `ruebixqueue.com/api/scores*` on the `ruebixqueue.com` zone |
+
+Checked live: a valid POST stored and returned the table, a score of 1235 was
+refused with `{"error":"score"}` for not being a multiple of ten, a bad chapter
+was refused, and GET reflected the stored row. The test row was then cleared,
+so the table starts empty.
+
+`www` has no route. If www ever serves the site, add the second route in
+`wrangler.toml` or the dashboard — the worker already accepts www as an origin,
+but without a route there is no endpoint there to accept anything.
+
+One thing the setup showed: **a GET succeeds even when the binding is missing**,
+because the read path swallows errors and returns an empty list. Only a POST
+proves the Worker is really wired up. Don't take `{"scores":[]}` as proof.
+
+## Re-deploying it
+
+The id below is already filled in, so `npx wrangler deploy` from this folder
+will deploy over the dashboard version.
 
 This is a **separate Worker** from the one serving the site. A route claims the
 one path `/api/scores`, and every other path still goes to the site. That is

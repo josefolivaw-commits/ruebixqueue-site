@@ -23,4 +23,4 @@ routes = [
 # The scores live in one KV key, "top".
 [[kv_namespaces]]
 binding = "SCORES"
-id = "PASTE_THE_ID_FROM_kv_namespace_create_HERE"
+id = "90cba9e0f965489686067263006252c3"
